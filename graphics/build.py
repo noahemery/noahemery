@@ -74,11 +74,11 @@ def backdrop(height):
 
 
 def header():
-    save("header.svg", 380, "Noah Emery. I build AI tools.", [
-        backdrop(380),
-        text(37, 226, "Noah Emery", 124, BONE, "name"),
-        text(44, 306, "I build AI tools.", 34, BONE),
-        text(916, 306, "AI engineering intern at Alltech", 25, SOFT, "body", "end"),
+    save("header.svg", 236, "Noah Emery. I build AI tools.", [
+        backdrop(236),
+        text(37, 130, "Noah Emery", 104, BONE, "name"),
+        text(42, 194, "I build AI tools.", 32, BONE),
+        text(918, 194, "AI engineering intern at Alltech", 24, SOFT, "body", "end"),
     ])
 
 
@@ -86,6 +86,7 @@ ICONS = {  # drawn on a 48 by 48 grid
     "fleet": "M6 8h36v24H6zM18 40h12M24 32v8M15 16l5 4-5 4M24 24h8",
     "alarm": "M24 14a14 14 0 1 0 0 28a14 14 0 1 0 0-28M24 20v8l5 4M6 14l8-7M42 14l-8-7",
     "drawing": "M8 6h22l10 10v26H8zM30 6v10h10M15 25h6M27 25h6M24 22a3 3 0 1 0 0 6a3 3 0 1 0 0-6M15 34h18",
+    "news": "M7 8h28v32H11a4 4 0 0 1-4-4zM35 16h6v20a4 4 0 0 1-4 4M13 16h16M13 23h16M13 30h9",
     "cost": "M12 5h24v38l-6-4-6 4-6-4-6 4zM18 15h12M18 22h12M18 29h7",
     "chart": "M6 6v36h36M13 32l8-9 7 5 12-15M32 13h8v8",
     "trophy": "M15 6h18v13a9 9 0 0 1-18 0zM15 10H7v3a8 8 0 0 0 8 8M33 10h8v3a8 8 0 0 1-8 8M24 28v8M15 42h18M19 42v-6h10v6",
@@ -94,25 +95,53 @@ ICONS = {  # drawn on a 48 by 48 grid
 }
 
 
-def tiles():
-    items = [
-        ("fleet", "Agent fleet", "AI coders on my PC"),
-        ("alarm", "Scan to Stop", "an alarm I can't ignore"),
-        ("drawing", "Drawing reader", "reads P&ID tags"),
-        ("cost", "Cost agent", "finds what's missing"),
-        ("chart", "Portfolio engine", "with a six-person team"),
-        ("trophy", "Hackathons", "four and counting"),
-        ("car", "Detailing", "a business I ran"),
-        ("run", "Morning runs", "how I start the day"),
+def card(x, y, w, h, icon=None, strong=False):
+    fill, edge = (BONE, BONE) if strong else (PANEL, EDGE)
+    out = f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="14" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>'
+    if icon:
+        out += (
+            f'<path transform="translate({x + 18} {y + 18})" d="{ICONS[icon]}" fill="none" stroke="{BONE}" '
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        )
+    return out
+
+
+def work():
+    quiet = "#4A4641"
+    body = [
+        card(0, 0, 632, 236, strong=True),
+        text(28, 48, "Label Verification System", 28, INK, "bold"),
+        text(604, 48, "Live at Alltech", 22, quiet, "body", "end"),
+        text(26, 156, "2,000+", 74, INK, "title"),
+        text(28, 196, "labels checked every day", 23, quiet),
+        text(392, 156, "30+", 74, INK, "title"),
+        text(394, 196, "mismatches caught", 23, quiet),
     ]
-    size, gap, body = 228, 16, []
-    for i, (icon, title, line) in enumerate(items):
-        x, y = i % 4 * (size + gap), i // 4 * (size + gap)
-        body.append(f'<rect x="{x + 1}" y="{y + 1}" width="{size - 2}" height="{size - 2}" rx="14" fill="{PANEL}" stroke="{EDGE}" stroke-width="1.5"/>')
-        body.append(f'<path transform="translate({x + 20} {y + 22}) scale(1.35)" d="{ICONS[icon]}" fill="none" stroke="{BONE}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')
-        body.append(text(x + 20, y + 174, title, 25, BONE, "bold"))
-        body.append(text(x + 20, y + 203, line, 18.5, SOFT))
-    save("tiles.svg", 2 * size + gap, "What I build and what I'm into", body)
+    results = [
+        (648, 0, 312, "Full Credit", "Winner", 46, "Kentucky PFM Challenge,", "savings category"),
+        (0, 252, 308, "Drawing reader", "93%", 62, "accurate on tags it's", "confident about"),
+        (324, 252, 308, "Agent fleet", "10 min", 54, "away, and my PC", "starts coding"),
+        (648, 252, 312, "Cost agent", "1,000", 62, "past requests to check", "against. In progress"),
+    ]
+    for x, y, w, title, big, size, one, two in results:
+        body += [
+            card(x, y, w, 236),
+            text(x + 24, y + 48, title, 26, BONE, "bold"),
+            text(x + 23, y + 134, big, size, BONE, "title"),
+            text(x + 24, y + 177, one, 22, SOFT),
+            text(x + 24, y + 205, two, 22, SOFT),
+        ]
+    small = [
+        ("chart", "Portfolio", "engine"), ("alarm", "Scan to Stop", "alarm"), ("news", "Daily AI", "digest"),
+        ("trophy", "Hackathons", ""), ("car", "Detailing", "business"), ("run", "Morning", "runs"),
+    ]
+    size, gap = 147, 15.6
+    for i, (icon, one, two) in enumerate(small):
+        x = round(i * (size + gap), 1)
+        body += [card(x, 504, size, size, icon), text(x + 18, 504 + (103 if two else 127), one, 19.5, BONE, "bold")]
+        if two:
+            body.append(text(x + 18, 504 + 127, two, 19.5, BONE, "bold"))
+    save("work.svg", 652, "What I build and what I'm into", body)
 
 
 def step(x, y, w, h, title, *lines, strong=False):
@@ -136,32 +165,23 @@ def arrow(*points):
 
 def label_system():
     body = [
-        backdrop(732),
-        text(40, 104, "2,000+", 76, BONE, "title"),
-        text(42, 142, "labels verified every day", 24, SOFT),
-        text(520, 104, "30+", 76, BONE, "title"),
-        text(522, 142, "mismatches caught since launch", 24, SOFT),
-
-        text(40, 214, "In the label room", 22, SOFT, "bold"),
-        step(40, 232, 262, 104, "Sign in", "RFID badge"),
-        arrow((308, 284), (343, 284)),
-        step(349, 232, 262, 104, "Scan the batch", "QR code on its card"),
-        arrow((617, 284), (652, 284)),
-        step(658, 232, 262, 104, "Scan the label", "one by one"),
-
-        arrow((789, 342), (789, 376)),
-        step(40, 382, 880, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
-        arrow((171, 480), (171, 554)),
-
-        text(204, 540, "Behind it", 22, SOFT, "bold"),
-        step(40, 560, 262, 132, "Locked history", "PostgreSQL with", "row-level security"),
-        step(349, 560, 262, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
-        step(658, 560, 262, 132, "Updates itself", "from GitHub, after", "every test passes"),
+        backdrop(488),
+        step(32, 32, 270, 100, "Sign in", "RFID badge"),
+        arrow((308, 82), (339, 82)),
+        step(345, 32, 270, 100, "Scan the batch", "QR code on its card"),
+        arrow((621, 82), (652, 82)),
+        step(658, 32, 270, 100, "Scan the label", "one by one"),
+        arrow((793, 138), (793, 170)),
+        step(32, 176, 896, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
+        arrow((167, 274), (167, 318)),
+        step(32, 324, 270, 132, "Locked history", "PostgreSQL with", "row-level security"),
+        step(345, 324, 270, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
+        step(658, 324, 270, 132, "Updates itself", "from GitHub, after", "every test passes"),
     ]
-    save("label-system.svg", 732, "How the label verification system works", body)
+    save("label-system.svg", 488, "How the label verification system works", body)
 
 
 if __name__ == "__main__":
     header()
-    tiles()
+    work()
     label_system()
