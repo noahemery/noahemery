@@ -21,7 +21,7 @@ def load(name):
     return hb.Font(hb.Face(hb.Blob.from_file_path(str(HERE / "fonts" / f"{name}.ttf"))))
 
 
-FONTS = {"title": load("Archivo-ExpandedBlack"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
+FONTS = {"name": load("Archivo-Light"), "title": load("Archivo-ExpandedBlack"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
 
 
 def text(x, y, words, size, color, font="body", anchor="start"):
@@ -76,10 +76,43 @@ def backdrop(height):
 def header():
     save("header.svg", 380, "Noah Emery. I build AI tools.", [
         backdrop(380),
-        text(40, 236, "NOAH EMERY", 98, BONE, "title"),
-        text(44, 306, "I build AI tools.", 38, BONE, "bold"),
+        text(37, 226, "Noah Emery", 124, BONE, "name"),
+        text(44, 306, "I build AI tools.", 34, BONE),
         text(916, 306, "AI engineering intern at Alltech", 25, SOFT, "body", "end"),
     ])
+
+
+ICONS = {  # drawn on a 48 by 48 grid
+    "fleet": "M6 8h36v24H6zM18 40h12M24 32v8M15 16l5 4-5 4M24 24h8",
+    "alarm": "M24 14a14 14 0 1 0 0 28a14 14 0 1 0 0-28M24 20v8l5 4M6 14l8-7M42 14l-8-7",
+    "drawing": "M8 6h22l10 10v26H8zM30 6v10h10M15 25h6M27 25h6M24 22a3 3 0 1 0 0 6a3 3 0 1 0 0-6M15 34h18",
+    "cost": "M12 5h24v38l-6-4-6 4-6-4-6 4zM18 15h12M18 22h12M18 29h7",
+    "chart": "M6 6v36h36M13 32l8-9 7 5 12-15M32 13h8v8",
+    "trophy": "M15 6h18v13a9 9 0 0 1-18 0zM15 10H7v3a8 8 0 0 0 8 8M33 10h8v3a8 8 0 0 1-8 8M24 28v8M15 42h18M19 42v-6h10v6",
+    "car": "M5 32v-8l7-3 6-9h14l7 9 4 3v8h-5M31 32H17M10 32H5M13.5 28a4 4 0 1 0 0 8a4 4 0 1 0 0-8M34.5 28a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 21h27",
+    "run": "M30 5a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 20l8-6 8 3-6 12 9 5-2 10M22 29l-5 7H7M28 17l5 7h7",
+}
+
+
+def tiles():
+    items = [
+        ("fleet", "Agent fleet", "AI coders on my PC"),
+        ("alarm", "Scan to Stop", "an alarm I can't ignore"),
+        ("drawing", "Drawing reader", "reads P&ID tags"),
+        ("cost", "Cost agent", "finds what's missing"),
+        ("chart", "Portfolio engine", "with a six-person team"),
+        ("trophy", "Hackathons", "four and counting"),
+        ("car", "Detailing", "a business I ran"),
+        ("run", "Morning runs", "how I start the day"),
+    ]
+    size, gap, body = 228, 16, []
+    for i, (icon, title, line) in enumerate(items):
+        x, y = i % 4 * (size + gap), i // 4 * (size + gap)
+        body.append(f'<rect x="{x + 1}" y="{y + 1}" width="{size - 2}" height="{size - 2}" rx="14" fill="{PANEL}" stroke="{EDGE}" stroke-width="1.5"/>')
+        body.append(f'<path transform="translate({x + 20} {y + 22}) scale(1.35)" d="{ICONS[icon]}" fill="none" stroke="{BONE}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>')
+        body.append(text(x + 20, y + 174, title, 25, BONE, "bold"))
+        body.append(text(x + 20, y + 203, line, 18.5, SOFT))
+    save("tiles.svg", 2 * size + gap, "What I build and what I'm into", body)
 
 
 def step(x, y, w, h, title, *lines, strong=False):
@@ -130,4 +163,5 @@ def label_system():
 
 if __name__ == "__main__":
     header()
+    tiles()
     label_system()

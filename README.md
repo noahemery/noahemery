@@ -4,6 +4,8 @@ I'm an AI engineering intern at Alltech, and I study artificial intelligence at 
 
 [LinkedIn](https://www.linkedin.com/in/noah-o-emery)
 
+<img src="graphics/tiles.svg" width="100%" alt="What I build and what I'm into: an agent fleet that runs AI coders on my PC, the Scan to Stop alarm, a drawing reader for P&ID tags, a cost agent that finds what's missing, a portfolio engine built with a six-person team, hackathons, a detailing business I ran, and morning runs.">
+
 ## Label Verification System
 
 **Live at Alltech.** I built and deployed the system that checks every label in the label room. It replaced a paper log and a two-person check by eye.
@@ -24,6 +26,12 @@ Built with React, Supabase, PostgreSQL, SQLite, and GitHub Actions. The code bel
 <a href="https://github.com/noahemery/full-credit-ky"><img src="graphics/full-credit.png" width="100%" alt="Full Credit's first screen: a notebook cover beside an example teacher's pension of $3,342 a month, with a ruler to pick the age they stop teaching."></a>
 
 The whole app is one HTML file that works offline and sends nothing anywhere. 123 checks on the math, plus tests in a real browser, run on every pull request.
+
+## Side Projects
+
+- **Agent fleet:** a job queue, written in Rust, that puts my PC to work while I'm away. After 10 idle minutes it hands coding tasks to AI agents, and each result goes to its own branch for me to review.
+- **Scan to Stop:** a wake-up alarm that only turns off when I scan a code I've put across the room.
+- **Portfolio engine:** I'm the AI engineer on a six-person club team that turns an investor's preferences into ETF portfolios it can explain.
 
 ## How I Keep Up with AI
 
