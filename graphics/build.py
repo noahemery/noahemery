@@ -4,12 +4,8 @@
     python graphics/build.py
 
 Text is drawn as outlines, because GitHub doesn't load fonts inside images.
-The header lines are real data: GPS speed against distance for the 14 timed
-runs that the Formula Kentucky car (FK07) made at an SCCA autocross on
-October 12, 2025. They come from https://github.com/noahemery/telemetry-api.
 """
 
-import json
 from pathlib import Path
 
 import uharfbuzz as hb
@@ -17,19 +13,15 @@ import uharfbuzz as hb
 HERE = Path(__file__).parent
 WIDTH = 960
 
-BLUE = "#0033A0"
-YELLOW = "#FFD23F"
-THEMES = {
-    "light": dict(ink="#14213D", soft="#51607A", line="#9AA8C0", box="#EEF2FA", main=BLUE, on_main="#FFFFFF"),
-    "dark": dict(ink="#E8EDF7", soft="#A3B0C8", line="#5C6B87", box="#1A2438", main="#7FA6FF", on_main="#0B1220"),
-}
+INK, PANEL, EDGE = "#121212", "#1F1E1D", "#3A3836"
+BONE, SOFT = "#F3EEE6", "#ABA59C"
 
 
 def load(name):
     return hb.Font(hb.Face(hb.Blob.from_file_path(str(HERE / "fonts" / f"{name}.ttf"))))
 
 
-FONTS = {"title": load("BarlowCondensed-Bold"), "bold": load("Barlow-SemiBold"), "body": load("Barlow-Medium")}
+FONTS = {"title": load("Archivo-ExpandedBlack"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
 
 
 def text(x, y, words, size, color, font="body", anchor="start"):
@@ -71,79 +63,71 @@ def save(name, height, title, body):
     (HERE / name).write_text(svg)
 
 
+def backdrop(height):
+    """A dark studio wall, lit softly from the upper right."""
+    return (
+        '<defs><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="720" cy="20" r="760">'
+        '<stop offset="0" stop-color="#5A554F"/><stop offset=".45" stop-color="#2B2927"/>'
+        f'<stop offset="1" stop-color="{INK}"/></radialGradient></defs>'
+        f'<rect width="{WIDTH}" height="{height}" rx="14" fill="url(#light)"/>'
+    )
+
+
 def header():
-    runs = json.loads((HERE / "runs.json").read_text())
-    fastest = min(runs, key=lambda r: r["seconds"])
-    height, base, tall = 400, 362, 178
-
-    def trace(run):
-        length = run["points"][-1][0]
-        points = [(d / length * WIDTH, base - v / 100 * tall) for d, v in run["points"]]
-        return "M" + "L".join(f"{x:.0f} {y:.1f}" for x, y in points)
-
-    body = [f'<rect width="{WIDTH}" height="{height}" rx="14" fill="{BLUE}"/>']
-    body.append(text(44, 112, "Noah Emery", 92, "#FFFFFF", "title"))
-    body.append(text(46, 158, "I build AI tools that people use at work.", 32, "#FFFFFF", "body"))
-    for run in runs:
-        if run is not fastest:
-            body.append(f'<path d="{trace(run)}" fill="none" stroke="#A9C1FF" stroke-opacity=".5" stroke-width="1.8" stroke-linejoin="round"/>')
-    body.append(f'<path d="{trace(fastest)}" fill="none" stroke="{YELLOW}" stroke-width="4" stroke-linejoin="round"/>')
-    body.append(text(46, 386, "Speed of our race car over 14 autocross runs.", 20, "#D5E0FF"))
-    body.append(text(914, 386, f"Fastest run, {fastest['seconds']} s", 20, YELLOW, "bold", "end"))
-    save("header.svg", height, "Noah Emery", body)
+    save("header.svg", 380, "Noah Emery. I build AI tools.", [
+        backdrop(380),
+        text(40, 236, "NOAH EMERY", 98, BONE, "title"),
+        text(44, 306, "I build AI tools.", 38, BONE, "bold"),
+        text(916, 306, "AI engineering intern at Alltech", 25, SOFT, "body", "end"),
+    ])
 
 
-def box(x, y, w, h, lines, t, main=False):
-    """A rounded box with a bold first line and plain lines under it."""
-    fill = t["main"] if main else t["box"]
-    first, rest = (t["on_main"], t["on_main"]) if main else (t["ink"], t["soft"])
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}"/>']
-    top = y + h / 2 - (len(lines) - 1) * 15 + 9
-    for i, line in enumerate(lines):
-        out.append(text(x + w / 2, top + i * 30, line, 27 if i == 0 else 23, first if i == 0 else rest, "bold" if i == 0 else "body", "middle"))
+def step(x, y, w, h, title, *lines, strong=False):
+    fill, first, rest = (BONE, INK, "#4A4641") if strong else (PANEL, BONE, SOFT)
+    edge = "" if strong else f' stroke="{EDGE}" stroke-width="1.5"'
+    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}"{edge}/>']
+    top = y + h / 2 - len(lines) * 13 + 9
+    out.append(text(x + 20, top, title, 25, first, "bold"))
+    for i, line in enumerate(lines, 1):
+        out.append(text(x + 20, top + 27 * i, line, 20.5, rest))
     return "".join(out)
 
 
-def arrow(points, t):
+def arrow(*points):
     (x0, y0), (x1, y1) = points[-2:]
     dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
-    head = f"M{x1 - 10 * dx - 7 * dy} {y1 - 10 * dy - 7 * dx}L{x1} {y1}L{x1 - 10 * dx + 7 * dy} {y1 - 10 * dy + 7 * dx}"
+    head = f"M{x1 - 9 * dx - 6 * dy} {y1 - 9 * dy - 6 * dx}L{x1} {y1}L{x1 - 9 * dx + 6 * dy} {y1 - 9 * dy + 6 * dx}"
     line = "M" + "L".join(f"{x} {y}" for x, y in points)
-    return f'<path d="{line}{head}" fill="none" stroke="{t["line"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
+    return f'<path d="{line}{head}" fill="none" stroke="{SOFT}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
-def label_check(theme, t):
+def label_system():
     body = [
-        box(0, 75, 200, 110, ["Sign in", "RFID badge"], t),
-        arrow([(208, 130), (242, 130)], t),
-        box(250, 75, 200, 110, ["Scan twice", "batch card, label"], t),
-        arrow([(458, 130), (492, 130)], t),
-        box(500, 75, 190, 110, ["Do they", "match?"], t, main=True),
-        arrow([(698, 105), (720, 105), (720, 50), (752, 50)], t),
-        arrow([(698, 155), (720, 155), (720, 210), (752, 210)], t),
-        box(760, 0, 200, 100, ["Yes", "scan recorded"], t),
-        box(760, 160, 200, 100, ["No", "mismatch caught"], t),
-    ]
-    save(f"label-check-{theme}.svg", 260, "How the label check works", body)
+        backdrop(732),
+        text(40, 104, "2,000+", 76, BONE, "title"),
+        text(42, 142, "labels verified every day", 24, SOFT),
+        text(520, 104, "30+", 76, BONE, "title"),
+        text(522, 142, "mismatches caught since launch", 24, SOFT),
 
+        text(40, 214, "In the label room", 22, SOFT, "bold"),
+        step(40, 232, 262, 104, "Sign in", "RFID badge"),
+        arrow((308, 284), (343, 284)),
+        step(349, 232, 262, 104, "Scan the batch", "QR code on its card"),
+        arrow((617, 284), (652, 284)),
+        step(658, 232, 262, 104, "Scan the label", "one by one"),
 
-def invoice_agent(theme, t):
-    body = [
-        box(0, 75, 200, 110, ["Read", "the invoice"], t),
-        arrow([(208, 130), (242, 130)], t),
-        box(250, 75, 200, 110, ["Match", "order and receipt"], t),
-        arrow([(458, 130), (492, 130)], t),
-        box(500, 75, 190, 110, ["Check rules", "plain code"], t, main=True),
-        arrow([(698, 105), (720, 105), (720, 50), (752, 50)], t),
-        arrow([(698, 155), (720, 155), (720, 210), (752, 210)], t),
-        box(760, 0, 200, 100, ["Pay", "simulated"], t),
-        box(760, 160, 200, 100, ["Escalate", "to a person"], t),
+        arrow((789, 342), (789, 376)),
+        step(40, 382, 880, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
+        arrow((171, 480), (171, 554)),
+
+        text(204, 540, "Behind it", 22, SOFT, "bold"),
+        step(40, 560, 262, 132, "Locked history", "PostgreSQL with", "row-level security"),
+        step(349, 560, 262, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
+        step(658, 560, 262, 132, "Updates itself", "from GitHub, after", "every test passes"),
     ]
-    save(f"invoice-agent-{theme}.svg", 260, "How the invoice agent will work", body)
+    save("label-system.svg", 732, "How the label verification system works", body)
 
 
 if __name__ == "__main__":
     header()
-    for theme, colors in THEMES.items():
-        label_check(theme, colors)
-        invoice_agent(theme, colors)
+    label_system()
