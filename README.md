@@ -26,7 +26,7 @@
 - **Cost Agent**: checks new capital requests against about 1,000 past ones and flags missing line items. *Alltech, in progress*
 - **Agent Fleet**: a job queue in Rust that hands coding tasks to AI agents while I'm away from my PC. Each result gets its own branch for me to review.
 - **Fleet Project Mode**: give it a design doc and it plans the app, creates the repo and builds it one checked step at a time.
-- **Switchboard**: a planner that builds my day from my calendar and tasks. Version 4 runs as a Claude artifact, and I've specced version 5 as an app for other students. *In progress*
+- **Switchboard**: a daily planner for students. Claude proposes the day, and code checks and repairs it before it shows up. *In progress*
 
 **Models**
 
@@ -39,7 +39,7 @@
 - **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)**: how I keep up with AI. It pulls new models, repos, papers and news from 19 sources and publishes itself every day.
 - **[Telemetry API](https://github.com/noahemery/telemetry-api)**: takes in race car sensor data, rejects impossible readings and summarizes each lap.
 - **Portfolio Engine**: turns an investor's preferences into ETF portfolios it can explain. I'm the AI engineer on a team of six. *In progress*
-- **Scan to Stop**: a wake-up alarm that only stops when I scan a code across the room.
+- **[Scan to Stop](https://github.com/noahemery/Wake-up-app)**: a phone alarm that only stops after push-ups, counted by the camera, and a scan of something from the kitchen. [Open the app](https://noahemery.github.io/Wake-up-app/).
 
 ## Beyond the Code
 
