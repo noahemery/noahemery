@@ -1,6 +1,6 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="graphics/header-dark.svg"><img src="graphics/header-light.svg" width="100%" alt="AI engineer and founder. Agents, MCP, evals, vision and fine-tuning."></picture>
 
-<p align="center"><a href="https://noahemery.github.io"><b>My portfolio</b></a> · <a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><b>Try the invoice agent</b></a> · <a href="mailto:noah.o.emery@gmail.com"><b>Email</b></a> · <a href="https://www.linkedin.com/in/noah-o-emery"><b>LinkedIn</b></a> · <a href="https://github.com/noahemery/ai-news-digest"><b>Daily AI digest</b></a></p>
+<p align="center"><a href="https://noahemery.github.io"><b>My portfolio</b></a> · <a href="mailto:noah.o.emery@gmail.com"><b>Email</b></a> · <a href="https://www.linkedin.com/in/noah-o-emery"><b>LinkedIn</b></a> · <a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><b>Try the invoice approval agent</b></a> · <a href="https://github.com/noahemery/ai-news-digest"><b>Daily AI digest</b></a></p>
 
 <h2></h2>
 
