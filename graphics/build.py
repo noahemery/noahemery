@@ -13,12 +13,10 @@ import uharfbuzz as hb
 HERE = Path(__file__).parent
 WIDTH = 960
 
-INK, BONE, SOFT = "#121212", "#F3EEE6", "#ABA59C"
-
-# Every graphic except the header comes in two versions, for GitHub's light and dark pages.
+# Every graphic comes in two versions, for GitHub's light and dark pages.
 THEMES = {
-    "light": {"panel": "#FBF9F5", "edge": "#D9D2C6", "text": "#191816", "soft": "#676158", "days": ["#ECE7DE", "#CFC5B4", "#A09581", "#625A4D", "#191816"]},
-    "dark": {"panel": "#191817", "edge": "#3A3836", "text": BONE, "soft": SOFT, "days": ["#262422", "#4A4640", "#7D766B", "#B8B0A3", BONE]},
+    "light": {"text": "#17181A", "soft": "#656A72", "edge": "#D5D8DD", "silver": "#EDEFF2", "line": "#A9AEB6"},
+    "dark": {"text": "#F1F3F5", "soft": "#9CA2AB", "edge": "#343A43", "silver": "#2A3038", "line": "#8B919A"},
 }
 
 
@@ -26,33 +24,33 @@ def load(name):
     return hb.Font(hb.Face(hb.Blob.from_file_path(str(HERE / "fonts" / f"{name}.ttf"))))
 
 
-FONTS = {"name": load("Archivo-Light"), "title": load("Archivo-ExpandedBlack"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
+FONTS = {"light": load("Archivo-Light"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
 
 
-def measure(words, size, font="body"):
+def measure(words, size, font="body", track=0):
     buf = hb.Buffer()
     buf.add_str(words)
     buf.guess_segment_properties()
     hb.shape(FONTS[font], buf)
-    return sum(p.x_advance for p in buf.glyph_positions) * size / FONTS[font].face.upem
+    return sum(p.x_advance for p in buf.glyph_positions) * size / FONTS[font].face.upem + track * (len(words) - 1)
 
 
-def text(x, y, words, size, color, font="body", anchor="start"):
-    """Return `words` as one SVG path with its baseline at y."""
+def text(x, y, words, size, color, font="body", anchor="start", track=0):
+    """Return `words` as SVG outlines with the baseline at y. `track` adds space between letters."""
     face = FONTS[font]
     buf = hb.Buffer()
     buf.add_str(words)
     buf.guess_segment_properties()
     hb.shape(face, buf)
     scale = size / face.face.upem
-    width = sum(p.x_advance for p in buf.glyph_positions) * scale
+    width = measure(words, size, font, track)
     x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
     parts, pen = [], 0
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
         outline = draw(face, info.codepoint)
         if outline:
             parts.append(f'<path transform="translate({pen + pos.x_offset} {pos.y_offset})" d="{outline}"/>')
-        pen += pos.x_advance
+        pen += pos.x_advance + track / scale
     return f'<g fill="{color}" transform="translate({x:.1f} {y}) scale({scale:.5f} {-scale:.5f})">{"".join(parts)}</g>'
 
 
@@ -76,28 +74,22 @@ def save(name, height, title, body, width=WIDTH):
     (HERE / name).write_text(svg)
 
 
-def backdrop(height):
-    """A dark studio wall, lit softly from the upper right."""
-    return (
-        '<defs><radialGradient id="light" gradientUnits="userSpaceOnUse" cx="720" cy="20" r="760">'
-        '<stop offset="0" stop-color="#5A554F"/><stop offset=".45" stop-color="#2B2927"/>'
-        f'<stop offset="1" stop-color="{INK}"/></radialGradient></defs>'
-        f'<rect width="{WIDTH}" height="{height}" rx="14" fill="url(#light)"/>'
-    )
-
-
-def header():
-    save("header.svg", 250, "Noah Emery. I build AI tools.", [
-        backdrop(250),
-        text(43, 134, "Noah Emery", 104, BONE, "name"),
-        f'<path d="M48 172H912" stroke="{BONE}" stroke-opacity=".22" stroke-width="1.5"/>',
-        text(48, 214, "I build AI tools.", 27, BONE),
-        text(912, 214, "AI engineering intern at Alltech  /  Founder", 23, SOFT, "body", "end"),
-    ])
-
-
 def panel(t, width, height):
-    return f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="{t["panel"]}" stroke="{t["edge"]}" stroke-width="1.5"/>'
+    return f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="none" stroke="{t["edge"]}" stroke-width="1.5"/>'
+
+
+def header(theme, t):
+    save(f"header-{theme}.svg", 286, "I build AI tools.", [
+        '<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="250" x2="710" y1="0" y2="0">'
+        f'<stop offset="0" stop-color="{t["line"]}" stop-opacity="0"/><stop offset=".5" stop-color="{t["line"]}"/>'
+        f'<stop offset="1" stop-color="{t["line"]}" stop-opacity="0"/></linearGradient></defs>',
+        text(4, 26, "ALLTECH", 17, t["soft"], track=2.6),
+        text(956, 26, "UNIVERSITY OF KENTUCKY '28", 17, t["soft"], anchor="end", track=2.6),
+        text(480, 142, "I build AI tools.", 96, t["text"], "light", "middle", -2.2),
+        text(480, 192, "AI engineer   /   Founder", 25, t["soft"], anchor="middle", track=0.3),
+        '<rect x="250" y="222" width="460" height="1.5" fill="url(#fade)"/>',
+        text(480, 262, "AGENTS   ·   MCP   ·   EVALS   ·   VISION   ·   FINE-TUNING", 17, t["soft"], anchor="middle", track=2.6),
+    ])
 
 
 def arrow(color, *points):
@@ -108,111 +100,93 @@ def arrow(color, *points):
     return f'<path d="{line}{head}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
 
 
-CARDS = {
+CARDS = {  # title, tag, two lines about it, how it works, stack, results
     "label-system": (
         "Label Verification System", "Live at Alltech",
         ("Checks every label against its batch card.", "Replaced a paper log and a check by eye."),
         ("Badge", "Batch QR", "Label", "*Match"),
+        "React · Supabase · PostgreSQL · SQLite",
         (("2,000+", "labels checked a day"), ("30+", "mismatches caught")),
     ),
     "invoice-agent": (
         "Invoice Approval Agent", "Live demo",
         ("Reads invoices and matches them to orders.", "Tested code, not AI, makes the final call."),
         ("PDF", "Reader", "Matcher", "*Rules"),
+        "Python · Claude · MCP · PostgreSQL · AWS",
         (("0 of 20", "attack invoices paid"), ("$0.0027", "to check one invoice")),
     ),
     "drawing-reader": (
         "Drawing Reader", "Alltech",
         ("Pulls instrument tags out of engineering", "drawings that exist only as images."),
         ("Drawing", "OCR", "Vision", "*Tags"),
+        "OCR · Vision models",
         (("93%", "right on confident tags"), ("$0.08", "a drawing, was $0.23")),
     ),
     "full-credit": (
         "Full Credit", "Won its category",
         ("Shows Kentucky teachers what their pension", "is worth, and what changes if they leave."),
         ("Career", "Pension", "Savings", "*Plan"),
+        "JavaScript · HTML · GitHub Actions",
         (("123", "checks on the math"), ("1 file", "that works offline")),
     ),
 }
 
 
 def cards(theme, t):
-    width, height = 600, 408
-    for name, (title, tag, about, steps, numbers) in CARDS.items():
+    width, height = 600, 462
+    for name, (title, tag, about, steps, stack, numbers) in CARDS.items():
         body = [
             panel(t, width, height),
-            text(32, 58, title, 30, t["text"], "bold"),
-            text(568, 57, tag, 21, t["soft"], "body", "end"),
-            text(32, 103, about[0], 23.5, t["soft"]),
-            text(32, 134, about[1], 23.5, t["soft"]),
+            text(32, 48, tag.upper(), 15.5, t["soft"], track=2.2),
+            text(31, 100, title, 35, t["text"], "bold", track=-0.4),
+            text(32, 140, about[0], 23, t["soft"]),
+            text(32, 170, about[1], 23, t["soft"]),
         ]
-        sizes = [measure(s.strip("*"), 21, "bold") + 32 for s in steps]
+        sizes = [measure(s.strip("*"), 20) + 30 for s in steps]
         gap, x = (536 - sum(sizes)) / (len(steps) - 1), 32
         for i, (label, size) in enumerate(zip(steps, sizes)):
-            strong = label.startswith("*")
-            fill, ink = (t["text"], t["panel"]) if strong else ("none", t["text"])
-            body.append(f'<rect x="{x:.1f}" y="172" width="{size:.1f}" height="50" rx="9" fill="{fill}" stroke="{t["text"] if strong else t["edge"]}" stroke-width="1.5"/>')
-            body.append(text(x + size / 2, 204, label.strip("*"), 21, ink, "bold", "middle"))
-            if i < len(steps) - 1:
-                body.append(arrow(t["soft"], (x + size + 9, 197), (x + size + gap - 9, 197)))
+            last = label.startswith("*")
+            fill, edge = (t["silver"], t["line"]) if last else ("none", t["edge"])
+            body.append(f'<rect x="{x:.1f}" y="204" width="{size:.1f}" height="46" rx="9" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>')
+            body.append(text(x + size / 2, 234, label.strip("*"), 20, t["text"], anchor="middle"))
+            if not last:
+                body.append(arrow(t["line"], (x + size + 10, 227), (x + size + gap - 10, 227)))
             x += size + gap
-        body.append(f'<path d="M32 260H568" stroke="{t["edge"]}" stroke-width="1.5"/>')
+        body += [
+            text(32, 296, stack, 20, t["soft"]),
+            f'<path d="M32 324H568" stroke="{t["edge"]}" stroke-width="1.5"/>',
+        ]
         for x, (big, small) in zip((32, 312), numbers):
-            body += [text(x - 1, 328, big, 46, t["text"], "title"), text(x, 366, small, 21.5, t["soft"])]
+            body += [text(x - 1, 386, big, 45, t["text"], track=-0.8), text(x, 422, small, 21, t["soft"])]
         save(f"{name}-{theme}.svg", height, title, body, width)
 
 
 def how_it_works(theme, t):
     def step(x, y, w, h, title, *lines, strong=False):
-        fill, first, rest = (t["text"], t["panel"], t["panel"]) if strong else (t["panel"], t["text"], t["soft"])
+        fill, edge = (t["silver"], t["line"]) if strong else ("none", t["edge"])
         top = y + h / 2 - len(lines) * 13 + 9
         return "".join(
-            [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{t["edge"]}" stroke-width="1.5"/>', text(x + 22, top, title, 25, first, "bold")]
-            + [text(x + 22, top + 27 * i, line, 21, rest) for i, line in enumerate(lines, 1)]
+            [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>', text(x + 22, top, title, 25, t["text"], "bold")]
+            + [text(x + 22, top + 27 * i, line, 21, t["soft"]) for i, line in enumerate(lines, 1)]
         )
 
     save(f"label-steps-{theme}.svg", 428, "How the label verification system works", [
         step(1, 1, 296, 100, "Sign in", "RFID badge"),
-        arrow(t["soft"], (303, 51), (326, 51)),
+        arrow(t["line"], (303, 51), (326, 51)),
         step(332, 1, 296, 100, "Scan the batch", "QR code on its card"),
-        arrow(t["soft"], (634, 51), (657, 51)),
+        arrow(t["line"], (634, 51), (657, 51)),
         step(663, 1, 296, 100, "Scan the label", "one by one"),
-        arrow(t["soft"], (811, 108), (811, 140)),
+        arrow(t["line"], (811, 108), (811, 140)),
         step(1, 147, 958, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
-        arrow(t["soft"], (149, 246), (149, 286)),
+        arrow(t["line"], (149, 246), (149, 286)),
         step(1, 293, 296, 132, "Locked history", "PostgreSQL with", "row-level security"),
         step(332, 293, 296, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
         step(663, 293, 296, 132, "Updates itself", "from GitHub, after", "every test passes"),
     ])
 
 
-def activity(theme, t, total, weeks):
-    """Draw a year of contributions. `weeks` is a list of weeks, each a list of (weekday, date, count)."""
-    left, top, size = 32, 134, 13.2
-    gap = (896 - size) / (len(weeks) - 1)
-    counts = sorted(c for week in weeks for _, _, c in week if c)
-    cuts = [counts[len(counts) * q // 4] for q in (1, 2, 3)] if counts else []
-    body = [
-        panel(t, WIDTH, 304),
-        text(30, 82, f"{total:,}", 58, t["text"], "title"),
-        text(30 + measure(f"{total:,}", 58, "title") + 18, 80, "contributions in the last year", 25, t["soft"]),
-    ]
-    month = None
-    for i, week in enumerate(weeks):
-        x = left + i * gap
-        for weekday, date, count in week:
-            level = 0 if not count else 1 + sum(count > c for c in cuts)
-            body.append(f'<rect x="{x:.1f}" y="{top + weekday * gap:.1f}" width="{size}" height="{size}" rx="3" fill="{t["days"][level]}"/>')
-        name = week[0][1].strftime("%b")
-        if name != month:
-            if month and i < len(weeks) - 2:
-                body.append(text(x, 276, name, 19, t["soft"]))
-            month = name
-    save(f"activity-{theme}.svg", 304, f"{total:,} contributions in the last year", body)
-
-
 if __name__ == "__main__":
-    header()
     for theme, t in THEMES.items():
+        header(theme, t)
         cards(theme, t)
         how_it_works(theme, t)

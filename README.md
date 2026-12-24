@@ -1,4 +1,4 @@
-<img src="graphics/header.svg" width="100%" alt="Noah Emery. I build AI tools. AI engineering intern at Alltech, and founder.">
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/header-dark.svg"><img src="graphics/header-light.svg" width="100%" alt="I build AI tools. AI engineer and founder. Alltech, University of Kentucky class of 2028. Agents, MCP, evals, vision and fine-tuning."></picture>
 
 I find a problem, build the tool that fixes it, and stay with it until people rely on it. I'm an AI engineering intern at Alltech, studying artificial intelligence at the University of Kentucky (class of 2028). Before that, I founded and ran a detailing business.
 
@@ -37,10 +37,6 @@ I find a problem, build the tool that fixes it, and stay with it until people re
 - **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)**: how I keep up with AI. It pulls new models, repos, papers and news from 19 sources and publishes itself every day.
 - **Portfolio Engine**: turns an investor's preferences into ETF portfolios it can explain. I'm the AI engineer on a team of six. *In progress*
 - **Scan to Stop**: a wake-up alarm that only stops when I scan a code across the room.
-
-## GitHub Activity
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/activity-dark.svg"><img src="graphics/activity-light.svg" width="100%" alt="My GitHub contributions over the last year, redrawn every day."></picture>
 
 ## Beyond the Code
 
