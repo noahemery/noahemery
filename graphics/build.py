@@ -119,7 +119,7 @@ CARDS = {
         "Invoice Approval Agent", "Live demo",
         ("Reads invoices and matches them to orders.", "Tested code, not AI, makes the final call."),
         ("PDF", "Reader", "Matcher", "*Rules"),
-        (("20", "attack invoices tested"), ("$0.0027", "to check one invoice")),
+        (("0 of 20", "attack invoices paid"), ("$0.0027", "to check one invoice")),
     ),
     "drawing-reader": (
         "Drawing Reader", "Alltech",

@@ -8,9 +8,7 @@ I find a problem, build the tool that fixes it, and stay with it until people re
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, live at Alltech. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
-<a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/invoice-agent-dark.svg"><img src="graphics/invoice-agent-light.svg" width="400" alt="Invoice Approval Agent, live demo. Reads invoices and matches them to orders. Tested code, not AI, makes the final call. 20 attack invoices tested, $0.0027 to check one invoice."></picture></a>
-</p>
-<p>
+<a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/invoice-agent-dark.svg"><img src="graphics/invoice-agent-light.svg" width="400" alt="Invoice Approval Agent, live demo. Reads invoices and matches them to orders. Tested code, not AI, makes the final call. 0 of 20 attack invoices paid, $0.0027 to check one invoice."></picture></a>
 <picture><source media="(prefers-color-scheme: dark)" srcset="graphics/drawing-reader-dark.svg"><img src="graphics/drawing-reader-light.svg" width="400" alt="Drawing Reader, Alltech. Pulls instrument tags out of engineering drawings that exist only as images. 93% right on confident tags, $0.08 a drawing, down from $0.23."></picture>
 <a href="https://github.com/noahemery/full-credit-ky"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/full-credit-dark.svg"><img src="graphics/full-credit-light.svg" width="400" alt="Full Credit, won its category. Shows Kentucky teachers what their pension is worth, and what changes if they leave. 123 checks on the math, 1 file that works offline."></picture></a>
 </p>
@@ -50,4 +48,4 @@ I find a problem, build the tool that fixes it, and stay with it until people re
 - **Competitor**: four hackathons, plus AI startup competitions.
 - **Next**: running a much bigger team of AI agents that build, test and review each other's work.
 
-<sub>The invoice agent runs on made-up companies and simulated payments. Projects without a link are private.</sub>
+<sub>Full Credit was built with Noah Crider. The invoice agent runs on made-up companies and simulated payments, and its demo allows 10 checks a day across all visitors. Projects without a link are private.</sub>
