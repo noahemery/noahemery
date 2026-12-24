@@ -24,7 +24,7 @@
 ### Agents
 
 - **[Invoice Approval Agent](https://github.com/noahemery/invoice-approval-agent)** · reads invoices and lets tested code decide what gets paid, with simulated payments · [try the demo](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws)
-- **Cost Agent** · an agent I'm building to flag line items missing from new capital requests · *Company project, private code*
+- **Cost Agent** · flags line items missing from new capital requests · *Company project, private code*
 - **Agent Fleet** · hands coding tasks to AI agents while I'm away from my PC
 - **Fleet Project Mode** · turns a design doc into a repo, one checked step at a time
 - **[Switchboard](https://github.com/noahemery/switchboard)** · a student's daily planner I'm building: Claude proposes the day, code checks it
