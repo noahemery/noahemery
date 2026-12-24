@@ -47,4 +47,4 @@
 - **Competitor**: four hackathons, plus AI startup competitions.
 - **Next**: a small data center of my own, built to run AI.
 
-<sub>Full Credit was built with Noah Crider. The invoice agent runs on made-up companies and simulated payments, and its demo allows 10 checks a day across all visitors. Projects without a link are private.</sub>
+<sub>Full Credit was built with Noah Crider. The tire work builds on William Young's Magic Formula code. The invoice agent runs on made-up companies and simulated payments, and its demo allows 10 checks a day across all visitors. Projects without a link are private.</sub>
