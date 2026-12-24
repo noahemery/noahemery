@@ -5,9 +5,9 @@
 <h2></h2>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, live at Alltech. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, a live company project. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
 <a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/invoice-agent-dark.svg"><img src="graphics/invoice-agent-light.svg" width="400" alt="Invoice Approval Agent, live demo. Reads invoices and matches them to orders. Tested code, not AI, makes the final call. 0 of 20 attack invoices paid, $0.0027 to check one invoice."></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/drawing-reader-dark.svg"><img src="graphics/drawing-reader-light.svg" width="400" alt="Drawing Reader, Alltech. Pulls instrument tags out of engineering drawings that exist only as images. 93% right on confident tags, $0.08 a drawing, down from $0.23."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/drawing-reader-dark.svg"><img src="graphics/drawing-reader-light.svg" width="400" alt="Drawing Reader, a company project with private code. Pulls instrument tags out of engineering drawings that exist only as images. 93% right on confident tags, $0.08 a drawing, down from $0.23."></picture>
 <a href="https://github.com/noahemery/full-credit-ky"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/full-credit-dark.svg"><img src="graphics/full-credit-light.svg" width="400" alt="Full Credit, won its category. Shows Kentucky teachers what their pension is worth, and what changes if they leave. 123 checks on the math, 1 file that works offline."></picture></a>
 </p>
 
@@ -19,27 +19,34 @@
 
 </details>
 
-## More I've Built
+## Things I've Built
 
-**Agents**
+### Agents
 
-- **Cost Agent**: checks new capital requests against about 1,000 past ones and flags missing line items. *Alltech, in progress*
-- **Agent Fleet**: a job queue in Rust that hands coding tasks to AI agents while I'm away from my PC. Each result gets its own branch for me to review.
-- **Fleet Project Mode**: give it a design doc and it plans the app, creates the repo and builds it one checked step at a time.
-- **Switchboard**: a daily planner for students. Claude proposes the day, and code checks and repairs it before it shows up. *In progress*
+- **[Invoice Approval Agent](https://github.com/noahemery/invoice-approval-agent)** · reads invoices and lets tested code decide what gets paid, with simulated payments · [try the demo](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws)
+- **Cost Agent** · an agent I'm building to flag line items missing from new capital requests · *Company project, private code*
+- **Agent Fleet** · hands coding tasks to AI agents while I'm away from my PC
+- **Fleet Project Mode** · turns a design doc into a repo, one checked step at a time
+- **Switchboard** · a student's daily planner I'm building: Claude proposes the day, code checks it
 
-**Models**
+### Models and ML
 
-- **Invoice Reader**: a small open model (Qwen3.5 2B) I fine-tuned on my own GPU, to see how close it could get to Claude.
-- **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)**: tested whether a neural network could predict a new race tire from its size. It couldn't yet, and the write-up shows why.
-- **[Tire Model Correction](https://github.com/noahemery/Development-Magic-Formula-Gaussian-Process---Lapsim)**: a Gaussian Process layered on the standard tire equations. It cut held-out error on the two side-force fits by 76% and 88%.
+- **Drawing Reader** · OCR and vision models that pull instrument tags from engineering drawings · *Company project, private code*
+- **Invoice Reader** · a side experiment fine-tuning a small open model; the live agent still uses Claude
+- **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)** · can a neural network predict a new tire from its size? Not yet
+- **[Tire Model Correction](https://github.com/noahemery/Development-Magic-Formula-Gaussian-Process---Lapsim)** · cut held-out side-force error by 76% and 88%
 
-**Apps and Data**
+### Apps
 
-- **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)**: how I keep up with AI. It pulls new models, repos, papers and news from 19 sources and publishes itself every day.
-- **[Telemetry API](https://github.com/noahemery/telemetry-api)**: takes in race car sensor data, rejects impossible readings and summarizes each lap.
-- **Portfolio Engine**: turns an investor's preferences into ETF portfolios it can explain. I'm the AI engineer on a team of six. *In progress*
-- **[Scan to Stop](https://github.com/noahemery/Wake-up-app)**: a phone alarm that only stops after push-ups, counted by the camera, and a scan of something from the kitchen. [Open the app](https://noahemery.github.io/Wake-up-app/).
+- **Label Verification System** · checks 2,000+ labels a day against batch cards · *Company project, private code*
+- **[Full Credit](https://github.com/noahemery/full-credit-ky)** · shows Kentucky teachers what their pension is worth, and won its category in the Kentucky PFM Challenge
+- **[Scan to Stop](https://github.com/noahemery/Wake-up-app)** · an alarm that wants push-ups and a kitchen scan · [open it](https://noahemery.github.io/Wake-up-app/)
+
+### Data and Tools
+
+- **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)** · new models, repos, papers and news from 19 sources, every day
+- **[Telemetry API](https://github.com/noahemery/telemetry-api)** · checks and summarizes race car sensor data
+- **Portfolio Engine** · I'm building it with a team of six to turn investor preferences into explainable ETF portfolios
 
 ## Beyond the Code
 
