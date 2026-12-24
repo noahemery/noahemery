@@ -33,7 +33,7 @@
 
 - **Drawing Reader** · OCR and vision models that pull instrument tags from engineering drawings · *Company project, private code*
 - **Invoice Reader** · a side experiment fine-tuning a small open model; the live agent still uses Claude
-- **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)** · can a neural network predict a new tire from its size? Not yet
+- **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)** · tested whether a neural network can predict a new tire from its size
 - **[Tire Model Correction](https://github.com/noahemery/Development-Magic-Formula-Gaussian-Process---Lapsim)** · cut held-out side-force error by 76% and 88%
 
 ### Apps
