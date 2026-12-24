@@ -23,7 +23,7 @@
 
 **Agents**
 
-- **[Invoice Approval Agent](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws)**: reads invoices with Claude, matches them to orders and lets tested code decide what gets paid. The link is the live demo, with simulated payments.
+- **[Invoice Approval Agent](https://github.com/noahemery/invoice-approval-agent)**: reads invoices with Claude, matches them to orders and lets tested code decide what gets paid. Payments are simulated. [Open the demo](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws).
 - **Cost Agent**: checks new capital requests against about 1,000 past ones and flags missing line items. *Alltech, in progress*
 - **Agent Fleet**: a job queue in Rust that hands coding tasks to AI agents while I'm away from my PC. Each result gets its own branch for me to review.
 - **Fleet Project Mode**: give it a design doc and it plans the app, creates the repo and builds it one checked step at a time.
