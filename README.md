@@ -19,34 +19,34 @@
 
 </details>
 
-## Everything I've Built
+## Things I've Built
 
 ### Agents
 
-- **[Invoice Approval Agent](https://github.com/noahemery/invoice-approval-agent)** · reads invoices and lets tested code decide what gets paid, with simulated payments ([demo](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws))
-- **Cost Agent** · flags line items missing from new capital requests *(Alltech, in progress)*
+- **[Invoice Approval Agent](https://github.com/noahemery/invoice-approval-agent)** · reads invoices and lets tested code decide what gets paid, with simulated payments · [try the demo](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws)
+- **Cost Agent** · an agent I'm building to flag line items missing from new capital requests · *Company project, private code*
 - **Agent Fleet** · hands coding tasks to AI agents while I'm away from my PC
 - **Fleet Project Mode** · turns a design doc into a repo, one checked step at a time
-- **Switchboard** · a student's daily planner: Claude proposes, code checks *(in progress)*
+- **Switchboard** · a student's daily planner I'm building: Claude proposes the day, code checks it
 
 ### Models and ML
 
-- **Drawing Reader** · OCR and vision models that pull instrument tags from engineering drawings *(Alltech)*
+- **Drawing Reader** · OCR and vision models that pull instrument tags from engineering drawings · *Company project, private code*
 - **Invoice Reader** · a side experiment fine-tuning a small open model; the live agent still uses Claude
 - **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)** · can a neural network predict a new tire from its size? Not yet
 - **[Tire Model Correction](https://github.com/noahemery/Development-Magic-Formula-Gaussian-Process---Lapsim)** · cut held-out side-force error by 76% and 88%
 
 ### Apps
 
-- **Label Verification System** · checks 2,000+ labels a day against batch cards *(Alltech, live)*
-- **[Full Credit](https://github.com/noahemery/full-credit-ky)** · shows Kentucky teachers what their pension is worth *(won its category)*
-- **[Scan to Stop](https://github.com/noahemery/Wake-up-app)** · an alarm that wants push-ups and a kitchen scan ([open it](https://noahemery.github.io/Wake-up-app/))
+- **Label Verification System** · checks 2,000+ labels a day against batch cards · *Company project, private code*
+- **[Full Credit](https://github.com/noahemery/full-credit-ky)** · shows Kentucky teachers what their pension is worth, and won its category in the Kentucky PFM Challenge
+- **[Scan to Stop](https://github.com/noahemery/Wake-up-app)** · an alarm that wants push-ups and a kitchen scan · [open it](https://noahemery.github.io/Wake-up-app/)
 
 ### Data and Tools
 
 - **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)** · new models, repos, papers and news from 19 sources, every day
 - **[Telemetry API](https://github.com/noahemery/telemetry-api)** · checks and summarizes race car sensor data
-- **Portfolio Engine** · investor preferences in, explainable ETF portfolios out *(team of six, in progress)*
+- **Portfolio Engine** · I'm building it with a team of six to turn investor preferences into explainable ETF portfolios
 
 ## Beyond the Code
 
