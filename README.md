@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><b>Try the invoice agent</b></a> · <a href="https://www.linkedin.com/in/noah-o-emery"><b>LinkedIn</b></a> · <a href="https://github.com/noahemery/ai-news-digest"><b>Daily AI digest</b></a></p>
 
-## Selected Work
+<h2></h2>
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, live at Alltech. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
