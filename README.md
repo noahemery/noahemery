@@ -25,14 +25,19 @@
 
 - **Cost Agent**: checks new capital requests against about 1,000 past ones and flags missing line items. *Alltech, in progress*
 - **Agent Fleet**: a job queue in Rust that hands coding tasks to AI agents while I'm away from my PC. Each result gets its own branch for me to review.
+- **Fleet Project Mode**: give it a design doc and it plans the app, creates the repo and builds it one checked step at a time.
+- **Switchboard**: a planner that builds my day from my calendar and tasks. Version 4 runs as a Claude artifact, and I've specced version 5 as an app for other students. *In progress*
 
 **Models**
 
 - **Invoice Reader**: a small open model (Qwen3.5 2B) I fine-tuned on my own GPU, to see how close it could get to Claude.
+- **[Tire Force Predictor](https://github.com/noahemery/MLP-MF-FSAE-Tire-Model)**: tested whether a neural network could predict a new race tire from its size. It couldn't yet, and the write-up shows why.
+- **[Tire Model Correction](https://github.com/noahemery/Development-Magic-Formula-Gaussian-Process---Lapsim)**: a Gaussian Process layered on the standard tire equations. It cut held-out error on the two side-force fits by 76% and 88%.
 
 **Apps and Data**
 
 - **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)**: how I keep up with AI. It pulls new models, repos, papers and news from 19 sources and publishes itself every day.
+- **[Telemetry API](https://github.com/noahemery/telemetry-api)**: takes in race car sensor data, rejects impossible readings and summarizes each lap.
 - **Portfolio Engine**: turns an investor's preferences into ETF portfolios it can explain. I'm the AI engineer on a team of six. *In progress*
 - **Scan to Stop**: a wake-up alarm that only stops when I scan a code across the room.
 
