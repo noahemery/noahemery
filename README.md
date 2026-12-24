@@ -27,7 +27,7 @@
 - **Cost Agent** · an agent I'm building to flag line items missing from new capital requests · *Company project, private code*
 - **Agent Fleet** · hands coding tasks to AI agents while I'm away from my PC
 - **Fleet Project Mode** · turns a design doc into a repo, one checked step at a time
-- **Switchboard** · a student's daily planner I'm building: Claude proposes the day, code checks it
+- **[Switchboard](https://github.com/noahemery/switchboard)** · a student's daily planner I'm building: Claude proposes the day, code checks it
 
 ### Models and ML
 
