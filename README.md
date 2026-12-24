@@ -5,9 +5,9 @@
 <h2></h2>
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, live at Alltech. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/label-system-dark.svg"><img src="graphics/label-system-light.svg" width="400" alt="Label Verification System, a live company project. Checks every label against its batch card. 2,000+ labels checked a day, 30+ mismatches caught."></picture>
 <a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/invoice-agent-dark.svg"><img src="graphics/invoice-agent-light.svg" width="400" alt="Invoice Approval Agent, live demo. Reads invoices and matches them to orders. Tested code, not AI, makes the final call. 0 of 20 attack invoices paid, $0.0027 to check one invoice."></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/drawing-reader-dark.svg"><img src="graphics/drawing-reader-light.svg" width="400" alt="Drawing Reader, Alltech. Pulls instrument tags out of engineering drawings that exist only as images. 93% right on confident tags, $0.08 a drawing, down from $0.23."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/drawing-reader-dark.svg"><img src="graphics/drawing-reader-light.svg" width="400" alt="Drawing Reader, a company project with private code. Pulls instrument tags out of engineering drawings that exist only as images. 93% right on confident tags, $0.08 a drawing, down from $0.23."></picture>
 <a href="https://github.com/noahemery/full-credit-ky"><picture><source media="(prefers-color-scheme: dark)" srcset="graphics/full-credit-dark.svg"><img src="graphics/full-credit-light.svg" width="400" alt="Full Credit, won its category. Shows Kentucky teachers what their pension is worth, and what changes if they leave. 123 checks on the math, 1 file that works offline."></picture></a>
 </p>
 

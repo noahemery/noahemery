@@ -127,7 +127,7 @@ def arrow(color, *points):
 
 CARDS = {  # title, tag, two lines about it, how it works, stack, results
     "label-system": (
-        "Label Verification System", "Live at Alltech",
+        "Label Verification System", "Live · Company project",
         ("Checks every label against its batch card.", "Replaced a paper log and a check by eye."),
         ("Badge", "Batch QR", "Label", "*Match"),
         "React · Supabase · PostgreSQL · SQLite",
@@ -141,7 +141,7 @@ CARDS = {  # title, tag, two lines about it, how it works, stack, results
         (("0 of 20", "attack invoices paid"), ("$0.0027", "to check one invoice")),
     ),
     "drawing-reader": (
-        "Drawing Reader", "Alltech",
+        "Drawing Reader", "Company project · Private code",
         ("Pulls instrument tags out of engineering", "drawings that exist only as images."),
         ("Drawing", "OCR", "Vision", "*Tags"),
         "OCR · Vision models",
