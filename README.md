@@ -45,7 +45,7 @@
 ### Data and Tools
 
 - **[Daily AI Digest](https://github.com/noahemery/ai-news-digest)** · new models, repos, papers and news from 19 sources, every day
-- **[Telemetry API](https://github.com/noahemery/telemetry-api)** · cleans and summarizes race car sensor data
+- **[Telemetry API](https://github.com/noahemery/telemetry-api)** · checks and summarizes race car sensor data
 - **Portfolio Engine** · investor preferences in, explainable ETF portfolios out *(team of six, in progress)*
 
 ## Beyond the Code
