@@ -1,12 +1,5 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="graphics/header-dark.svg"><img src="graphics/header-light.svg" width="100%" alt="AI engineer and founder. Agents, MCP, evals, vision and fine-tuning."></picture>
 
-<p align="center">
-AI engineering intern at Alltech<br>
-Built the label checker running there: 2,000+ labels a day<br>
-Founded and ran Kudos Detailing<br>
-B.S. Artificial Intelligence, University of Kentucky '28
-</p>
-
 <p align="center"><a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><b>Try the invoice agent</b></a> · <a href="https://www.linkedin.com/in/noah-o-emery"><b>LinkedIn</b></a> · <a href="https://github.com/noahemery/ai-news-digest"><b>Daily AI digest</b></a></p>
 
 ## Selected Work
