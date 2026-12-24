@@ -15,8 +15,8 @@ WIDTH = 960
 
 # Every graphic comes in two versions, for GitHub's light and dark pages.
 THEMES = {
-    "light": {"text": "#17181A", "soft": "#656A72", "edge": "#D5D8DD", "silver": "#EDEFF2", "line": "#A9AEB6"},
-    "dark": {"text": "#F1F3F5", "soft": "#9CA2AB", "edge": "#343A43", "silver": "#2A3038", "line": "#8B919A"},
+    "light": {"text": "#17181A", "soft": "#656A72", "edge": "#D5D8DD", "silver": "#EDEFF2", "line": "#A9AEB6", "silvers": ("#2E333A", "#868D97")},
+    "dark": {"text": "#F1F3F5", "soft": "#9CA2AB", "edge": "#343A43", "silver": "#2A3038", "line": "#8B919A", "silvers": ("#8E959F", "#F1F3F5")},
 }
 
 
@@ -78,17 +78,42 @@ def panel(t, width, height):
     return f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="none" stroke="{t["edge"]}" stroke-width="1.5"/>'
 
 
+DOTS = {  # 5 by 7 letters, one string per row
+    "A": ".###. #...# #...# ##### #...# #...# #...#", "D": "####. #...# #...# #...# #...# #...# ####.",
+    "E": "##### #.... #.... ####. #.... #.... #####", "F": "##### #.... #.... ####. #.... #.... #....",
+    "G": ".###. #...# #.... #.### #...# #...# .###.", "I": "##### ..#.. ..#.. ..#.. ..#.. ..#.. #####",
+    "N": "#...# ##..# ##..# #.#.# #..## #..## #...#", "O": ".###. #...# #...# #...# #...# #...# .###.",
+    "R": "####. #...# #...# ####. #.#.. #..#. #...#", "U": "#...# #...# #...# #...# #...# #...# .###.",
+    "&": ".##.. #..#. #.#.. .#... #.#.# #..#. .##.#", " ": "... ... ... ... ... ... ...",
+}
+
+
+def dot_matrix(words, y, pitch, fill):
+    """Centred dot-matrix lettering with its top at y."""
+    widths = [len(DOTS[c].split()[0]) for c in words]
+    x = (WIDTH - (sum(widths) + len(words) - 1) * pitch) / 2
+    out = []
+    for c, width in zip(words, widths):
+        for row, line in enumerate(DOTS[c].split()):
+            out += [
+                f'<circle cx="{x + (col + 0.5) * pitch:.1f}" cy="{y + (row + 0.5) * pitch:.1f}" r="{pitch * 0.4:.1f}"/>'
+                for col, mark in enumerate(line) if mark == "#"
+            ]
+        x += (width + 1) * pitch
+    return f'<g fill="{fill}">{"".join(out)}</g>'
+
+
 def header(theme, t):
-    save(f"header-{theme}.svg", 286, "I build AI tools.", [
-        '<defs><linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="250" x2="710" y1="0" y2="0">'
+    top, mid = t["silvers"]
+    save(f"header-{theme}.svg", 172, "AI engineer and founder", [
+        f'<defs><linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="0" x2="{WIDTH}" y1="0" y2="0">'
+        f'<stop offset="0" stop-color="{top}"/><stop offset=".5" stop-color="{mid}"/><stop offset="1" stop-color="{top}"/></linearGradient>'
+        '<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="150" x2="810" y1="0" y2="0">'
         f'<stop offset="0" stop-color="{t["line"]}" stop-opacity="0"/><stop offset=".5" stop-color="{t["line"]}"/>'
         f'<stop offset="1" stop-color="{t["line"]}" stop-opacity="0"/></linearGradient></defs>',
-        text(4, 26, "ALLTECH", 17, t["soft"], track=2.6),
-        text(956, 26, "UNIVERSITY OF KENTUCKY '28", 17, t["soft"], anchor="end", track=2.6),
-        text(480, 142, "I build AI tools.", 96, t["text"], "light", "middle", -2.2),
-        text(480, 192, "AI engineer   /   Founder", 25, t["soft"], anchor="middle", track=0.3),
-        '<rect x="250" y="222" width="460" height="1.5" fill="url(#fade)"/>',
-        text(480, 262, "AGENTS   ·   MCP   ·   EVALS   ·   VISION   ·   FINE-TUNING", 17, t["soft"], anchor="middle", track=2.6),
+        dot_matrix("AI ENGINEER & FOUNDER", 34, 7.2, "url(#metal)"),
+        '<rect x="150" y="112" width="660" height="1.5" fill="url(#fade)"/>',
+        text(480, 150, "AGENTS   ·   MCP   ·   EVALS   ·   VISION   ·   FINE-TUNING", 17, t["soft"], anchor="middle", track=2.6),
     ])
 
 

@@ -1,8 +1,13 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/header-dark.svg"><img src="graphics/header-light.svg" width="100%" alt="I build AI tools. AI engineer and founder. Alltech, University of Kentucky class of 2028. Agents, MCP, evals, vision and fine-tuning."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="graphics/header-dark.svg"><img src="graphics/header-light.svg" width="100%" alt="AI engineer and founder. Agents, MCP, evals, vision and fine-tuning."></picture>
 
-I find a problem, build the tool that fixes it, and stay with it until people rely on it. I'm an AI engineering intern at Alltech, studying artificial intelligence at the University of Kentucky (class of 2028). Before that, I founded and ran a detailing business.
+<p align="center">
+AI engineering intern at Alltech<br>
+Built the label checker running there: 2,000+ labels a day<br>
+Founded and ran Kudos Detailing<br>
+B.S. Artificial Intelligence, University of Kentucky '28
+</p>
 
-**[Try the invoice agent](https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws)** · **[LinkedIn](https://www.linkedin.com/in/noah-o-emery)** · **[Daily AI digest](https://github.com/noahemery/ai-news-digest)**
+<p align="center"><a href="https://ubyzut2sh2c3kslsv3ww6uzkx40pycol.lambda-url.us-east-2.on.aws"><b>Try the invoice agent</b></a> · <a href="https://www.linkedin.com/in/noah-o-emery"><b>LinkedIn</b></a> · <a href="https://github.com/noahemery/ai-news-digest"><b>Daily AI digest</b></a></p>
 
 ## Selected Work
 
