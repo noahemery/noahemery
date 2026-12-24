@@ -40,6 +40,6 @@
 
 - **Founder**: ran Kudos Detailing from 2023 to 2025, from pricing and scheduling to the client relationships.
 - **Competitor**: four hackathons, plus AI startup competitions.
-- **Next**: running a much bigger team of AI agents that build, test and review each other's work.
+- **Next**: a small data center of my own, built to run AI.
 
 <sub>Full Credit was built with Noah Crider. The invoice agent runs on made-up companies and simulated payments, and its demo allows 10 checks a day across all visitors. Projects without a link are private.</sub>
