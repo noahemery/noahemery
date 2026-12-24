@@ -13,8 +13,13 @@ import uharfbuzz as hb
 HERE = Path(__file__).parent
 WIDTH = 960
 
-INK, PANEL, EDGE = "#121212", "#1F1E1D", "#3A3836"
-BONE, SOFT = "#F3EEE6", "#ABA59C"
+INK, BONE, SOFT = "#121212", "#F3EEE6", "#ABA59C"
+
+# Every graphic except the header comes in two versions, for GitHub's light and dark pages.
+THEMES = {
+    "light": {"panel": "#FBF9F5", "edge": "#D9D2C6", "text": "#191816", "soft": "#676158", "days": ["#ECE7DE", "#CFC5B4", "#A09581", "#625A4D", "#191816"]},
+    "dark": {"panel": "#191817", "edge": "#3A3836", "text": BONE, "soft": SOFT, "days": ["#262422", "#4A4640", "#7D766B", "#B8B0A3", BONE]},
+}
 
 
 def load(name):
@@ -22,6 +27,14 @@ def load(name):
 
 
 FONTS = {"name": load("Archivo-Light"), "title": load("Archivo-ExpandedBlack"), "bold": load("Archivo-SemiBold"), "body": load("Archivo-Regular")}
+
+
+def measure(words, size, font="body"):
+    buf = hb.Buffer()
+    buf.add_str(words)
+    buf.guess_segment_properties()
+    hb.shape(FONTS[font], buf)
+    return sum(p.x_advance for p in buf.glyph_positions) * size / FONTS[font].face.upem
 
 
 def text(x, y, words, size, color, font="body", anchor="start"):
@@ -55,9 +68,9 @@ def draw(face, glyph):
     return "".join(out)
 
 
-def save(name, height, title, body):
+def save(name, height, title, body, width=WIDTH):
     svg = (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {height}" role="img">'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">'
         f"<title>{title}</title>{''.join(body)}</svg>\n"
     )
     (HERE / name).write_text(svg)
@@ -74,114 +87,132 @@ def backdrop(height):
 
 
 def header():
-    save("header.svg", 236, "Noah Emery. I build AI tools.", [
-        backdrop(236),
-        text(37, 130, "Noah Emery", 104, BONE, "name"),
-        text(42, 194, "I build AI tools.", 32, BONE),
-        text(918, 194, "AI engineering intern at Alltech", 24, SOFT, "body", "end"),
+    save("header.svg", 250, "Noah Emery. I build AI tools.", [
+        backdrop(250),
+        text(43, 134, "Noah Emery", 104, BONE, "name"),
+        f'<path d="M48 172H912" stroke="{BONE}" stroke-opacity=".22" stroke-width="1.5"/>',
+        text(48, 214, "I build AI tools.", 27, BONE),
+        text(912, 214, "AI engineering intern at Alltech  /  Founder", 23, SOFT, "body", "end"),
     ])
 
 
-ICONS = {  # drawn on a 48 by 48 grid
-    "fleet": "M6 8h36v24H6zM18 40h12M24 32v8M15 16l5 4-5 4M24 24h8",
-    "alarm": "M24 14a14 14 0 1 0 0 28a14 14 0 1 0 0-28M24 20v8l5 4M6 14l8-7M42 14l-8-7",
-    "drawing": "M8 6h22l10 10v26H8zM30 6v10h10M15 25h6M27 25h6M24 22a3 3 0 1 0 0 6a3 3 0 1 0 0-6M15 34h18",
-    "news": "M7 8h28v32H11a4 4 0 0 1-4-4zM35 16h6v20a4 4 0 0 1-4 4M13 16h16M13 23h16M13 30h9",
-    "cost": "M12 5h24v38l-6-4-6 4-6-4-6 4zM18 15h12M18 22h12M18 29h7",
-    "chart": "M6 6v36h36M13 32l8-9 7 5 12-15M32 13h8v8",
-    "trophy": "M15 6h18v13a9 9 0 0 1-18 0zM15 10H7v3a8 8 0 0 0 8 8M33 10h8v3a8 8 0 0 1-8 8M24 28v8M15 42h18M19 42v-6h10v6",
-    "car": "M5 32v-8l7-3 6-9h14l7 9 4 3v8h-5M31 32H17M10 32H5M13.5 28a4 4 0 1 0 0 8a4 4 0 1 0 0-8M34.5 28a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 21h27",
-    "run": "M30 5a4 4 0 1 0 0 8a4 4 0 1 0 0-8M12 20l8-6 8 3-6 12 9 5-2 10M22 29l-5 7H7M28 17l5 7h7",
+def panel(t, width, height):
+    return f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="{t["panel"]}" stroke="{t["edge"]}" stroke-width="1.5"/>'
+
+
+def arrow(color, *points):
+    (x0, y0), (x1, y1) = points[-2:]
+    dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+    head = f"M{x1 - 7 * dx - 5 * dy} {y1 - 7 * dy - 5 * dx}L{x1} {y1}L{x1 - 7 * dx + 5 * dy} {y1 - 7 * dy + 5 * dx}"
+    line = "M" + "L".join(f"{x:.1f} {y}" for x, y in points)
+    return f'<path d="{line}{head}" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+CARDS = {
+    "label-system": (
+        "Label Verification System", "Live at Alltech",
+        ("Checks every label against its batch card.", "Replaced a paper log and a check by eye."),
+        ("Badge", "Batch QR", "Label", "*Match"),
+        (("2,000+", "labels checked a day"), ("30+", "mismatches caught")),
+    ),
+    "invoice-agent": (
+        "Invoice Approval Agent", "Live demo",
+        ("Reads invoices and matches them to orders.", "Tested code, not AI, makes the final call."),
+        ("PDF", "Reader", "Matcher", "*Rules"),
+        (("20", "attack invoices tested"), ("$0.0027", "to check one invoice")),
+    ),
+    "drawing-reader": (
+        "Drawing Reader", "Alltech",
+        ("Pulls instrument tags out of engineering", "drawings that exist only as images."),
+        ("Drawing", "OCR", "Vision", "*Tags"),
+        (("93%", "right on confident tags"), ("$0.08", "a drawing, was $0.23")),
+    ),
+    "full-credit": (
+        "Full Credit", "Won its category",
+        ("Shows Kentucky teachers what their pension", "is worth, and what changes if they leave."),
+        ("Career", "Pension", "Savings", "*Plan"),
+        (("123", "checks on the math"), ("1 file", "that works offline")),
+    ),
 }
 
 
-def card(x, y, w, h, icon=None, strong=False):
-    fill, edge = (BONE, BONE) if strong else (PANEL, EDGE)
-    out = f'<rect x="{x + 1}" y="{y + 1}" width="{w - 2}" height="{h - 2}" rx="14" fill="{fill}" stroke="{edge}" stroke-width="1.5"/>'
-    if icon:
-        out += (
-            f'<path transform="translate({x + 18} {y + 18})" d="{ICONS[icon]}" fill="none" stroke="{BONE}" '
-            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
-        )
-    return out
-
-
-def work():
-    quiet = "#4A4641"
-    body = [
-        card(0, 0, 632, 236, strong=True),
-        text(28, 48, "Label Verification System", 28, INK, "bold"),
-        text(604, 48, "Live at Alltech", 22, quiet, "body", "end"),
-        text(26, 156, "2,000+", 74, INK, "title"),
-        text(28, 196, "labels checked every day", 23, quiet),
-        text(392, 156, "30+", 74, INK, "title"),
-        text(394, 196, "mismatches caught", 23, quiet),
-    ]
-    results = [
-        (648, 0, 312, "Full Credit", "Winner", 46, "Kentucky PFM Challenge,", "savings category"),
-        (0, 252, 308, "Drawing reader", "93%", 62, "accurate on tags it's", "confident about"),
-        (324, 252, 308, "Agent fleet", "10 min", 54, "away, and my PC", "starts coding"),
-        (648, 252, 312, "Cost agent", "1,000", 62, "past requests to check", "against. In progress"),
-    ]
-    for x, y, w, title, big, size, one, two in results:
-        body += [
-            card(x, y, w, 236),
-            text(x + 24, y + 48, title, 26, BONE, "bold"),
-            text(x + 23, y + 134, big, size, BONE, "title"),
-            text(x + 24, y + 177, one, 22, SOFT),
-            text(x + 24, y + 205, two, 22, SOFT),
+def cards(theme, t):
+    width, height = 600, 408
+    for name, (title, tag, about, steps, numbers) in CARDS.items():
+        body = [
+            panel(t, width, height),
+            text(32, 58, title, 30, t["text"], "bold"),
+            text(568, 57, tag, 21, t["soft"], "body", "end"),
+            text(32, 103, about[0], 23.5, t["soft"]),
+            text(32, 134, about[1], 23.5, t["soft"]),
         ]
-    small = [
-        ("chart", "Portfolio", "engine"), ("alarm", "Scan to Stop", "alarm"), ("news", "Daily AI", "digest"),
-        ("trophy", "Hackathons", ""), ("car", "Detailing", "business"), ("run", "Morning", "runs"),
-    ]
-    size, gap = 147, 15.6
-    for i, (icon, one, two) in enumerate(small):
-        x = round(i * (size + gap), 1)
-        body += [card(x, 504, size, size, icon), text(x + 18, 504 + (103 if two else 127), one, 19.5, BONE, "bold")]
-        if two:
-            body.append(text(x + 18, 504 + 127, two, 19.5, BONE, "bold"))
-    save("work.svg", 652, "What I build and what I'm into", body)
+        sizes = [measure(s.strip("*"), 21, "bold") + 32 for s in steps]
+        gap, x = (536 - sum(sizes)) / (len(steps) - 1), 32
+        for i, (label, size) in enumerate(zip(steps, sizes)):
+            strong = label.startswith("*")
+            fill, ink = (t["text"], t["panel"]) if strong else ("none", t["text"])
+            body.append(f'<rect x="{x:.1f}" y="172" width="{size:.1f}" height="50" rx="9" fill="{fill}" stroke="{t["text"] if strong else t["edge"]}" stroke-width="1.5"/>')
+            body.append(text(x + size / 2, 204, label.strip("*"), 21, ink, "bold", "middle"))
+            if i < len(steps) - 1:
+                body.append(arrow(t["soft"], (x + size + 9, 197), (x + size + gap - 9, 197)))
+            x += size + gap
+        body.append(f'<path d="M32 260H568" stroke="{t["edge"]}" stroke-width="1.5"/>')
+        for x, (big, small) in zip((32, 312), numbers):
+            body += [text(x - 1, 328, big, 46, t["text"], "title"), text(x, 366, small, 21.5, t["soft"])]
+        save(f"{name}-{theme}.svg", height, title, body, width)
 
 
-def step(x, y, w, h, title, *lines, strong=False):
-    fill, first, rest = (BONE, INK, "#4A4641") if strong else (PANEL, BONE, SOFT)
-    edge = "" if strong else f' stroke="{EDGE}" stroke-width="1.5"'
-    out = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{fill}"{edge}/>']
-    top = y + h / 2 - len(lines) * 13 + 9
-    out.append(text(x + 20, top, title, 25, first, "bold"))
-    for i, line in enumerate(lines, 1):
-        out.append(text(x + 20, top + 27 * i, line, 20.5, rest))
-    return "".join(out)
+def how_it_works(theme, t):
+    def step(x, y, w, h, title, *lines, strong=False):
+        fill, first, rest = (t["text"], t["panel"], t["panel"]) if strong else (t["panel"], t["text"], t["soft"])
+        top = y + h / 2 - len(lines) * 13 + 9
+        return "".join(
+            [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{fill}" stroke="{t["edge"]}" stroke-width="1.5"/>', text(x + 22, top, title, 25, first, "bold")]
+            + [text(x + 22, top + 27 * i, line, 21, rest) for i, line in enumerate(lines, 1)]
+        )
+
+    save(f"label-steps-{theme}.svg", 428, "How the label verification system works", [
+        step(1, 1, 296, 100, "Sign in", "RFID badge"),
+        arrow(t["soft"], (303, 51), (326, 51)),
+        step(332, 1, 296, 100, "Scan the batch", "QR code on its card"),
+        arrow(t["soft"], (634, 51), (657, 51)),
+        step(663, 1, 296, 100, "Scan the label", "one by one"),
+        arrow(t["soft"], (811, 108), (811, 140)),
+        step(1, 147, 958, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
+        arrow(t["soft"], (149, 246), (149, 286)),
+        step(1, 293, 296, 132, "Locked history", "PostgreSQL with", "row-level security"),
+        step(332, 293, 296, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
+        step(663, 293, 296, 132, "Updates itself", "from GitHub, after", "every test passes"),
+    ])
 
 
-def arrow(*points):
-    (x0, y0), (x1, y1) = points[-2:]
-    dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
-    head = f"M{x1 - 9 * dx - 6 * dy} {y1 - 9 * dy - 6 * dx}L{x1} {y1}L{x1 - 9 * dx + 6 * dy} {y1 - 9 * dy + 6 * dx}"
-    line = "M" + "L".join(f"{x} {y}" for x, y in points)
-    return f'<path d="{line}{head}" fill="none" stroke="{SOFT}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
-
-
-def label_system():
+def activity(theme, t, total, weeks):
+    """Draw a year of contributions. `weeks` is a list of weeks, each a list of (weekday, date, count)."""
+    left, top, size = 32, 134, 13.2
+    gap = (896 - size) / (len(weeks) - 1)
+    counts = sorted(c for week in weeks for _, _, c in week if c)
+    cuts = [counts[len(counts) * q // 4] for q in (1, 2, 3)] if counts else []
     body = [
-        backdrop(488),
-        step(32, 32, 270, 100, "Sign in", "RFID badge"),
-        arrow((308, 82), (339, 82)),
-        step(345, 32, 270, 100, "Scan the batch", "QR code on its card"),
-        arrow((621, 82), (652, 82)),
-        step(658, 32, 270, 100, "Scan the label", "one by one"),
-        arrow((793, 138), (793, 170)),
-        step(32, 176, 896, 92, "Match or mismatch", "Compared on the spot, so nobody has to check by eye", strong=True),
-        arrow((167, 274), (167, 318)),
-        step(32, 324, 270, 132, "Locked history", "PostgreSQL with", "row-level security"),
-        step(345, 324, 270, 132, "Works offline", "SQLite keeps scans if", "the network drops"),
-        step(658, 324, 270, 132, "Updates itself", "from GitHub, after", "every test passes"),
+        panel(t, WIDTH, 304),
+        text(30, 82, f"{total:,}", 58, t["text"], "title"),
+        text(30 + measure(f"{total:,}", 58, "title") + 18, 80, "contributions in the last year", 25, t["soft"]),
     ]
-    save("label-system.svg", 488, "How the label verification system works", body)
+    month = None
+    for i, week in enumerate(weeks):
+        x = left + i * gap
+        for weekday, date, count in week:
+            level = 0 if not count else 1 + sum(count > c for c in cuts)
+            body.append(f'<rect x="{x:.1f}" y="{top + weekday * gap:.1f}" width="{size}" height="{size}" rx="3" fill="{t["days"][level]}"/>')
+        name = week[0][1].strftime("%b")
+        if name != month:
+            if month and i < len(weeks) - 2:
+                body.append(text(x, 276, name, 19, t["soft"]))
+            month = name
+    save(f"activity-{theme}.svg", 304, f"{total:,} contributions in the last year", body)
 
 
 if __name__ == "__main__":
     header()
-    work()
-    label_system()
+    for theme, t in THEMES.items():
+        cards(theme, t)
+        how_it_works(theme, t)
